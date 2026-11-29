@@ -1,0 +1,899 @@
+HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henrique Leonardo Oliveira | Palestras Motivacionais, Liderança e Alta Performance</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: #111827;
+      --bg-card-soft: #172033;
+      --accent: #eab308;
+      --accent-hover: #facc15;
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #070b12 0%, #0d1322 50%, #090d16 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      padding: 10px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      color: var(--text-main);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090d16;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      color: var(--accent);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .credentials-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .credentials-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .credentials-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .credentials-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      list-style: none;
+    }
+
+    .credentials-list li {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .credentials-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .photo-frame {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: var(--bg-card-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .fallback-avatar {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(145deg, #151f33, #0d1424);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.5rem;
+    }
+
+    .profile-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .profile-contact {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .category-block {
+      margin-bottom: 44px;
+    }
+
+    .category-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-header {
+      border-left: 4px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+
+    .category-header h3 {
+      font-size: 1.3rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .category-header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .talks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+    }
+
+    .talk-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .talk-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .talk-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .talk-card h3 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .talk-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .status-msg {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .info-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .info-panel h3 {
+      font-size: 1.2rem;
+    }
+
+    .info-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+    }
+
+    .info-value {
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .booking-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .photo-frame {
+        width: 190px;
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">HENRIQUE <span>OLIVEIRA</span></a>
+      <nav class="nav-links">
+        <a href="#palestras">Palestras</a>
+        <a href="#formacoes">Formações</a>
+        <a href="#contratar">Consultar Preço</a>
+      </nav>
+      <a href="#contratar" class="btn btn-primary">Consultar Preços</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">PALESTRAS PRESENCIAIS E ONLINE • EMPRESAS, INDÚSTRIA E SIPAT</span>
+          <h1>Henrique Leonardo Oliveira</h1>
+          <div class="hero-subtitle">Engenharias, Gestão de Processos e Pessoas, Coaching e PNL a serviço da performance humana</div>
+          <p class="lead">
+            Palestras que unem visão técnica e sistêmica, clareza de processos, gestão de pessoas e inteligência emocional para engajar equipes, fortalecer a cultura organizacional e gerar resultados reais.
+          </p>
+          <div class="hero-actions">
+            <a href="#palestras" class="btn btn-primary">Ver Temas de Palestras</a>
+            <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20de%20palestras." target="_blank" rel="noopener" class="btn btn-outline">Consultar Preço no WhatsApp</a>
+          </div>
+
+          <div id="formacoes" class="credentials-box">
+            <div class="credentials-title">Formações Acadêmicas e Especializações</div>
+            <p class="credentials-summary">Base sólida em engenharia, tecnologia, processos e desenvolvimento humano para conectar estratégia, pessoas e execução.</p>
+            <ul class="credentials-list">
+              <li>Engenharia Elétrica</li>
+              <li>Engenharia de Automação</li>
+              <li>Engenharia de Rede de Computadores</li>
+              <li>Pós-Graduação em Gestão de Processos</li>
+              <li>Pós-Graduação em Gestão de Pessoas</li>
+              <li>Master Coaching</li>
+              <li>PNL Master</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="photo-frame">
+            <img
+              id="speakerPhoto"
+              src="foto.png"
+              alt="Henrique Leonardo Oliveira"
+              onload="document.getElementById('fallbackAvatar').style.display='none';"
+              onerror="this.style.display='none'; document.getElementById('fallbackAvatar').style.display='flex';"
+            />
+            <div id="fallbackAvatar" class="fallback-avatar">
+              <span>HL</span>
+            </div>
+          </div>
+          <div class="profile-name">Henrique Leonardo Oliveira</div>
+          <div class="profile-role">Palestrante • Master Coach • PNL Master</div>
+          <div class="profile-contact">(62) 98523-8333</div>
+          <div class="profile-role" style="margin-top:4px; margin-bottom:0;">henriqueleonardooliveira@gmail.com</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="palestras">
+      <div class="container">
+        <div class="section-header">
+          <h2>Catálogo de Palestras</h2>
+          <p>Clique em "Consultar Preço no WhatsApp" para abrir a conversa direta com a palestra escolhida ou em "Selecionar Palestra" para preencher o formulário.</p>
+        </div>
+
+      <div class="category-block" id="engajamento">
+        <div class="category-header">
+          <h3>Foco em engajamento, propósito e cultura</h3>
+          <p>Fortaleça o senso de pertencimento, a confiança e o alinhamento com os valores da organização.</p>
+        </div>
+        <div class="talks-grid">
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em engajamento, propósito e cultura</div>
+              <h3>Propósito em movimento: o que faz o trabalho valer a pena</h3>
+              <p>Conexão entre o esforço diário e o significado real da entrega para elevar o engajamento genuíno.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Prop%C3%B3sito%20em%20movimento%3A%20o%20que%20faz%20o%20trabalho%20valer%20a%20pena." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Propósito em movimento: o que faz o trabalho valer a pena')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em engajamento, propósito e cultura</div>
+              <h3>Cultura que conecta: pertencimento e resultado no dia a dia</h3>
+              <p>Como transformar acordos e comportamentos cotidianos em uma cultura colaborativa e orientada a resultados.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Cultura%20que%20conecta%3A%20pertencimento%20e%20resultado%20no%20dia%20a%20dia." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Cultura que conecta: pertencimento e resultado no dia a dia')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em engajamento, propósito e cultura</div>
+              <h3>De tarefa a impacto: o valor do seu papel na equipe</h3>
+              <p>Amplie a visão sistêmica dos colaboradores para que cada atividade cumpra seu papel estratégico no todo.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20De%20tarefa%20a%20impacto%3A%20o%20valor%20do%20seu%20papel%20na%20equipe." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('De tarefa a impacto: o valor do seu papel na equipe')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em engajamento, propósito e cultura</div>
+              <h3>Ética, atitude e confiança no ambiente corporativo</h3>
+              <p>Integridade, postura profissional e coerência como base para relações sólidas e equipes seguras.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20%C3%89tica%2C%20atitude%20e%20confian%C3%A7a%20no%20ambiente%20corporativo." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Ética, atitude e confiança no ambiente corporativo')">Selecionar Palestra</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="category-block" id="vendas">
+        <div class="category-header">
+          <h3>Foco em vendas, metas e alta performance</h3>
+          <p>Desenvolva autonomia, disciplina de execução e consistência sustentável nos resultados.</p>
+        </div>
+        <div class="talks-grid">
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em vendas, metas e alta performance</div>
+              <h3>Mentalidade de dono: transformar desafios em oportunidades</h3>
+              <p>Assuma responsabilidade proativa diante de cenários complexos e transforme obstáculos em avanço prático.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Mentalidade%20de%20dono%3A%20transformar%20desafios%20em%20oportunidades." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Mentalidade de dono: transformar desafios em oportunidades')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em vendas, metas e alta performance</div>
+              <h3>Além da meta: disciplina, foco e execução consistente</h3>
+              <p>Rotinas, priorização e constância para superar picos isolados e sustentar desempenho acima da média.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Al%C3%A9m%20da%20meta%3A%20disciplina%2C%20foco%20e%20execu%C3%A7%C3%A3o%20consistente." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Além da meta: disciplina, foco e execução consistente')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em vendas, metas e alta performance</div>
+              <h3>Atitude que converte: relacionamento e resultado sem atalhos</h3>
+              <p>Escuta ativa, credibilidade e foco genuíno no cliente para construir negócios duradouros e conversões consistentes.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Atitude%20que%20converte%3A%20relacionamento%20e%20resultado%20sem%20atalhos." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Atitude que converte: relacionamento e resultado sem atalhos')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em vendas, metas e alta performance</div>
+              <h3>Ritmo e resiliência: como sustentar a alta performance</h3>
+              <p>Gestão de energia, recuperação e foco emocional para manter a produtividade sem perder o equilíbrio.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Ritmo%20e%20resili%C3%AAncia%3A%20como%20sustentar%20a%20alta%20performance." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Ritmo e resiliência: como sustentar a alta performance')">Selecionar Palestra</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="category-block" id="mudanca">
+        <div class="category-header">
+          <h3>Foco em mudança, inovação e adaptação</h3>
+          <p>Prepare equipes para transições, melhoria contínua e reinvenção de processos e hábitos.</p>
+        </div>
+        <div class="talks-grid">
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em mudança, inovação e adaptação</div>
+              <h3>Adaptar para avançar: como lidar com mudanças sem perder o rumo</h3>
+              <p>Clareza e flexibilidade cognitiva para atravessar reestruturações, novas ferramentas e mudanças de rota.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Adaptar%20para%20avan%C3%A7ar%3A%20como%20lidar%20com%20mudan%C3%A7as%20sem%20perder%20o%20rumo." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Adaptar para avançar: como lidar com mudanças sem perder o rumo')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em mudança, inovação e adaptação</div>
+              <h3>O futuro do trabalho começa nas escolhas de hoje</h3>
+              <p>Como decisões diárias em aprendizado, tecnologia e colaboração moldam a empregabilidade e o futuro das equipes.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20O%20futuro%20do%20trabalho%20come%C3%A7a%20nas%20escolhas%20de%20hoje." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('O futuro do trabalho começa nas escolhas de hoje')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em mudança, inovação e adaptação</div>
+              <h3>Inovação no cotidiano: pequenas melhorias, grandes saltos</h3>
+              <p>Visão de processos e melhoria contínua aplicada a ajustes simples que geram ganhos expressivos.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Inova%C3%A7%C3%A3o%20no%20cotidiano%3A%20pequenas%20melhorias%2C%20grandes%20saltos." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Inovação no cotidiano: pequenas melhorias, grandes saltos')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em mudança, inovação e adaptação</div>
+              <h3>Coragem para recomeçar: reinventando processos e hábitos</h3>
+              <p>Como desapegar de padrões ultrapassados e redesenhar rotinas com método e abertura ao novo.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Coragem%20para%20recome%C3%A7ar%3A%20reinventando%20processos%20e%20h%C3%A1bitos." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Coragem para recomeçar: reinventando processos e hábitos')">Selecionar Palestra</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="category-block" id="saude-mental">
+        <div class="category-header">
+          <h3>Foco em saúde mental, equilíbrio e comunicação</h3>
+          <p>Promova diálogo claro, limites saudáveis, prevenção ao esgotamento e liderança empática.</p>
+        </div>
+        <div class="talks-grid">
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em saúde mental, equilíbrio e comunicação</div>
+              <h3>Saúde emocional no trabalho: limites, clareza e bem-estar</h3>
+              <p>Ferramentas práticas de regulação emocional, clareza de prioridades e estabelecimento de limites saudáveis.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Sa%C3%BAde%20emocional%20no%20trabalho%3A%20limites%2C%20clareza%20e%20bem-estar." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Saúde emocional no trabalho: limites, clareza e bem-estar')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em saúde mental, equilíbrio e comunicação</div>
+              <h3>Comunicação que aproxima: diálogo claro e resolução de conflitos</h3>
+              <p>Como alinhar expectativas, reduzir ruídos e conduzir conversas difíceis com objetividade e respeito.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Comunica%C3%A7%C3%A3o%20que%20aproxima%3A%20di%C3%A1logo%20claro%20e%20resolu%C3%A7%C3%A3o%20de%20conflitos." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Comunicação que aproxima: diálogo claro e resolução de conflitos')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em saúde mental, equilíbrio e comunicação</div>
+              <h3>Energia sustentável: como evitar o esgotamento e manter o foco</h3>
+              <p>Estratégias para prevenir a exaustão mental, organizar a atenção e preservar a vitalidade no dia a dia.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Energia%20sustent%C3%A1vel%3A%20como%20evitar%20o%20esgotamento%20e%20manter%20o%20foco." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Energia sustentável: como evitar o esgotamento e manter o foco')">Selecionar Palestra</button>
+            </div>
+          </article>
+          <article class="talk-card">
+            <div>
+              <div class="talk-tag">Foco em saúde mental, equilíbrio e comunicação</div>
+              <h3>Liderança humana: empatia e responsabilidade na gestão de pessoas</h3>
+              <p>Como unir proximidade humana, escuta e clareza de combinados para liderar com responsabilidade.</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              <a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%20e%20disponibilidade%20da%20palestra%3A%20Lideran%C3%A7a%20humana%3A%20empatia%20e%20responsabilidade%20na%20gest%C3%A3o%20de%20pessoas." target="_blank" rel="noopener" class="btn btn-primary">Consultar Preço no WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="selecionarPalestra('Liderança humana: empatia e responsabilidade na gestão de pessoas')">Selecionar Palestra</button>
+            </div>
+          </article>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="contratar">
+      <div class="container">
+        <div class="section-header">
+          <h2>Consulte Preços e Propostas</h2>
+          <p>Preencha os dados do evento para gerar a mensagem pronta para envio direto pelo WhatsApp.</p>
+        </div>
+
+        <div class="booking-grid">
+          <form id="bookingForm">
+            <div class="form-row">
+              <div>
+                <label for="nome">Seu Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex.: Mariana Souza" required />
+              </div>
+              <div>
+                <label for="empresa">Empresa / Instituição</label>
+                <input type="text" id="empresa" name="empresa" placeholder="Ex.: Indústria Horizonte" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="palestra">Palestra de Interesse</label>
+                <select id="palestra" name="palestra">
+                  <option value="Propósito em movimento: o que faz o trabalho valer a pena">Propósito em movimento: o que faz o trabalho valer a pena</option>
+                  <option value="Cultura que conecta: pertencimento e resultado no dia a dia">Cultura que conecta: pertencimento e resultado no dia a dia</option>
+                  <option value="De tarefa a impacto: o valor do seu papel na equipe">De tarefa a impacto: o valor do seu papel na equipe</option>
+                  <option value="Ética, atitude e confiança no ambiente corporativo">Ética, atitude e confiança no ambiente corporativo</option>
+                  <option value="Mentalidade de dono: transformar desafios em oportunidades">Mentalidade de dono: transformar desafios em oportunidades</option>
+                  <option value="Além da meta: disciplina, foco e execução consistente">Além da meta: disciplina, foco e execução consistente</option>
+                  <option value="Atitude que converte: relacionamento e resultado sem atalhos">Atitude que converte: relacionamento e resultado sem atalhos</option>
+                  <option value="Ritmo e resiliência: como sustentar a alta performance">Ritmo e resiliência: como sustentar a alta performance</option>
+                  <option value="Adaptar para avançar: como lidar com mudanças sem perder o rumo">Adaptar para avançar: como lidar com mudanças sem perder o rumo</option>
+                  <option value="O futuro do trabalho começa nas escolhas de hoje">O futuro do trabalho começa nas escolhas de hoje</option>
+                  <option value="Inovação no cotidiano: pequenas melhorias, grandes saltos">Inovação no cotidiano: pequenas melhorias, grandes saltos</option>
+                  <option value="Coragem para recomeçar: reinventando processos e hábitos">Coragem para recomeçar: reinventando processos e hábitos</option>
+                  <option value="Saúde emocional no trabalho: limites, clareza e bem-estar">Saúde emocional no trabalho: limites, clareza e bem-estar</option>
+                  <option value="Comunicação que aproxima: diálogo claro e resolução de conflitos">Comunicação que aproxima: diálogo claro e resolução de conflitos</option>
+                  <option value="Energia sustentável: como evitar o esgotamento e manter o foco">Energia sustentável: como evitar o esgotamento e manter o foco</option>
+                  <option value="Liderança humana: empatia e responsabilidade na gestão de pessoas">Liderança humana: empatia e responsabilidade na gestão de pessoas</option>
+                  <option value="Palestra Sob Medida">Palestra Sob Medida</option>
+                </select>
+              </div>
+              <div>
+                <label for="dataEvento">Data Prevista</label>
+                <input type="text" id="dataEvento" name="dataEvento" placeholder="Ex.: 15/12/2026 ou Mês/Ano" />
+              </div>
+            </div>
+
+            <div>
+              <label for="detalhes">Detalhes do Evento (Cidade, Público, Formato)</label>
+              <textarea id="detalhes" name="detalhes" rows="4" placeholder="Conte um pouco sobre o público, duração desejada e objetivo do evento..."></textarea>
+            </div>
+
+            <div id="statusMsg" class="status-msg"></div>
+
+            <button type="submit" class="btn btn-primary">Consultar Preço via WhatsApp</button>
+          </form>
+
+          <div class="info-panel">
+            <h3>Canais Diretos</h3>
+            <div class="info-item">
+              <div class="info-label">Palestrante</div>
+              <div class="info-value">Henrique Leonardo Oliveira</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Telefone / WhatsApp</div>
+              <div class="info-value"><a href="https://wa.me/5562985238333?text=Ol%C3%A1%20Henrique%2C%20gostaria%20de%20consultar%20pre%C3%A7o%2C%20datas%20e%20disponibilidade%20de%20palestras." target="_blank" rel="noopener">(62) 98523-8333</a></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">E-mail</div>
+              <div class="info-value"><a href="mailto:henriqueleonardooliveira@gmail.com">henriqueleonardooliveira@gmail.com</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Henrique Leonardo Oliveira • Engenharia Elétrica • Engenharia de Automação • Engenharia de Rede de Computadores<br />
+      Pós-Graduação em Gestão de Processos • Pós-Graduação em Gestão de Pessoas • Master Coaching • PNL Master
+    </div>
+  </footer>
+
+  <script>
+    function selecionarPalestra(titulo) {
+      const select = document.getElementById('palestra');
+      select.value = titulo;
+      document.getElementById('contratar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const empresa = document.getElementById('empresa').value.trim();
+      const palestra = document.getElementById('palestra').value;
+      const dataEvento = document.getElementById('dataEvento').value.trim() || 'A definir';
+      const detalhes = document.getElementById('detalhes').value.trim() || 'Sem observações adicionais.';
+
+      const texto = [
+        'Olá Henrique, gostaria de consultar preço e orçamento de palestra:',
+        '• Nome: ' + nome,
+        '• Empresa: ' + empresa,
+        '• Palestra: ' + palestra,
+        '• Data prevista: ' + dataEvento,
+        '• Detalhes: ' + detalhes
+      ].join('\n');
+
+      const url = 'https://wa.me/5562985238333?text=' + encodeURIComponent(texto);
+      const statusEl = document.getElementById('statusMsg');
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Mensagem preparada! Abrindo o WhatsApp...';
+
+      window.open(url, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
